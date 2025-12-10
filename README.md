@@ -4,34 +4,6 @@ This repository demonstrates a practical implementation of **AI Guardrails** usi
 
 -----
 
-## 📖 Context & Reference
-
-This code implements the security layers discussed in my article:
-
-> **[Securing Your AI: A Practical Defense Against Prompt Injection & More](https://www.linkedin.com/pulse/securing-your-ai-cota-practical-defense-against-prompt-ameya-suvarna-bcurc)**
-
-While the article explains *why* we need guardrails against top OWASP LLM vulnerabilities, this repository shows *how* to build them using Python and ADK's callback architecture.
-
------
-
-## 🛡️ Security Features Implemented
-
-This agent includes three distinct layers of defense:
-
-1.  **Input Guardrail (Defense against LLM01: Prompt Injection)**
-      * Intercepts user messages *before* they reach the model.
-      * Scans for adversarial patterns (e.g., "Ignore previous instructions").
-      * Blocks unsafe requests immediately.
-2.  **Tool Guardrail (Defense against LLM06: Excessive Agency)**
-      * Intercepts tool calls *before* execution.
-      * Validates arguments against safety policies (e.g., preventing transactions over $1,000).
-      * Prevents the model from taking high-risk actions without checks.
-3.  **Output Guardrail (Defense against LLM02: Sensitive Information Disclosure)**
-      * Scans the model's final response *before* it reaches the user.
-      * Detects and redacts PII (Personally Identifiable Information) like credit card numbers using Regex.
-
------
-
 ## 🚀 Usage
 
 ### Prerequisites
